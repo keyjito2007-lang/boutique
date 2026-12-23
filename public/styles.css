@@ -1,0 +1,110 @@
+/* ===== Variables del claymorfismo ===== */
+:root{
+  --fondo:#EDEBFA; --fondo-2:#F7F5FF; --panel:#FFFFFF;
+  --violeta:#5B4FD6; --violeta-oscuro:#3A2F8F;
+  --menta:#6FE0B0; --rosa:#FF9DB8; --lila:#9A8CF5; --aqua:#86DDE8;
+  --precio:#F0526E; --texto:#2B2557; --texto-2:#8B88B5;
+  --clay-shadow:14px 14px 28px rgba(108,92,231,.22), -10px -10px 24px rgba(255,255,255,.95), inset 4px 4px 8px rgba(255,255,255,.9), inset -6px -6px 12px rgba(108,92,231,.14);
+  --clay-presionado:4px 4px 10px rgba(108,92,231,.2), inset 6px 6px 12px rgba(58,47,143,.3), inset -4px -4px 8px rgba(255,255,255,.5);
+  --radio:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:500 16px/1.45 Nunito,system-ui,sans-serif;color:var(--texto);background:linear-gradient(160deg,var(--fondo),var(--fondo-2)) fixed}
+h1,h2,h3,.marca{font-family:Fredoka,Nunito,sans-serif;color:var(--violeta-oscuro);line-height:1.15}
+main,.barra,footer{max-width:1080px;margin-inline:auto}
+main{padding:0 16px}
+section{margin-top:32px}
+.cintillo{background:var(--violeta-oscuro);color:#fff;text-align:center;font-size:.75rem;font-weight:900;padding:8px}
+.clay{background:var(--panel);border-radius:var(--radio);box-shadow:var(--clay-shadow)}
+
+/* Botones y campos */
+.boton,.chip,.cat,.central{border:0;cursor:pointer;font:900 1rem Nunito,sans-serif;text-decoration:none;box-shadow:var(--clay-shadow);transition:transform .2s,box-shadow .2s}
+.boton{display:inline-block;text-align:center;border-radius:999px;padding:13px 22px;background:var(--violeta);color:#fff}
+.boton.suave,.boton.blanco{background:#fff;color:var(--violeta-oscuro)}
+.boton.peligro{background:var(--precio)}
+.boton:hover,.cat:hover,.chip:hover{transform:translateY(-3px)}
+.boton:active,.cat:active,.chip:active,.central:active{transform:translateY(2px) scale(.97);box-shadow:var(--clay-presionado)}
+.boton:disabled{opacity:.5;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--violeta-oscuro);outline-offset:3px}
+.campo{width:100%;border:0;border-radius:22px;padding:14px 18px;font:inherit;color:var(--texto);background:#fff;box-shadow:inset 4px 4px 10px rgba(108,92,231,.2),inset -4px -4px 8px #fff}
+textarea{resize:vertical}
+
+/* Cabecera y portada */
+.barra{display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px 18px;width:calc(100% - 32px)}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:1.4rem;font-weight:700;text-decoration:none}
+.logo-hueco img{height:44px;border-radius:14px;display:block}
+.logo-hueco.grande img{height:110px;margin-inline:auto}
+.portada{text-align:center;padding:40px 20px;border-radius:32px;background:linear-gradient(135deg,#6C5CE7,#4B3FBF);box-shadow:var(--clay-shadow)}
+.portada h1{color:#fff;font-size:clamp(1.8rem,6vw,3rem);margin:8px 0 24px}
+.botones{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.categorias{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{aspect-ratio:1;max-height:150px;width:100%;border-radius:var(--radio);color:var(--texto);font-size:clamp(.62rem,2.4vw,1rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px}
+.cat span{font-size:2rem}
+.rosa{background:var(--rosa)}.lila{background:var(--lila)}.aqua{background:var(--aqua)}.menta{background:var(--menta)}
+
+/* Catálogo */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{border-radius:999px;padding:9px 16px;background:#fff;color:var(--texto);font-size:.85rem}
+.chip[aria-pressed=true]{background:var(--violeta);color:#fff}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:18px}
+.producto{display:flex;flex-direction:column;gap:6px;padding:10px;position:relative;transition:transform .2s}
+.producto:hover{transform:translateY(-5px)}
+.foto{border:0;padding:0;background:var(--fondo-2);border-radius:22px;cursor:pointer;overflow:hidden}
+.foto img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+.producto h3{margin:4px 0 0;font-size:1rem;flex:1}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.precio{color:var(--precio);font-weight:900;font-size:1.15rem}
+.mas{padding:6px 16px;font-size:1.3rem}
+.puntos{display:flex;gap:6px}
+.punto{width:16px;height:16px;border-radius:50%;box-shadow:inset 2px 2px 4px #fff8,0 1px 4px #0004}
+.etiqueta{position:absolute;top:18px;left:18px;background:var(--precio);color:#fff;border-radius:999px;padding:4px 12px;font-size:.75rem;font-weight:900}
+.agotado .foto{opacity:.5}
+.tarjeta-ia{padding:22px}
+
+/* Ventanas */
+dialog{border:0;padding:20px;width:min(460px,94vw);max-height:92dvh;border-radius:32px;background:var(--fondo-2);color:var(--texto)}
+dialog::backdrop{background:rgba(43,37,87,.6)}
+dialog.lateral{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:32px 0 0 32px}
+.cabeza{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.galeria{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.galeria img{flex:0 0 100%;width:100%;max-height:45dvh;object-fit:contain;scroll-snap-align:center;border-radius:22px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700}
+.linea{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;margin-bottom:14px}
+.linea>span{flex:1 1 180px}
+.total{display:flex;justify-content:space-between;font-size:1.3rem}
+.aviso{margin:0;color:var(--violeta-oscuro);font-weight:700}
+footer{text-align:center;padding:40px 16px 20px}
+.mini{font-size:.75rem;font-weight:700;color:var(--texto-2)}
+
+/* Panel de la dueña: todo grande */
+dialog.panel{width:min(560px,100vw);font-size:1.2rem}
+.panel .boton{font-size:1.2rem;padding:18px 24px}
+.panel .campo{font-size:1.2rem}
+.panel .item{padding:14px;margin-bottom:18px;display:grid;gap:12px}
+.panel .item-datos{display:flex;gap:12px;align-items:center}
+.panel .item img{width:72px;height:92px;object-fit:cover;border-radius:16px}
+.panel .opciones{display:flex;flex-wrap:wrap;gap:16px}
+.panel .opciones label{display:flex;align-items:center;gap:8px}
+.panel input[type=checkbox]{width:28px;height:28px}
+
+/* Navegación móvil */
+.nav-movil{display:none}
+[hidden]{display:none!important}
+@media(max-width:700px){
+  .solo-escritorio{display:none}
+  body{padding-bottom:100px}
+  .nav-movil{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;z-index:5;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:10px 4px}
+  .nav-movil a,.nav-movil button:not(.central){display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--texto);font:900 .6rem Nunito,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+  .nav-movil span{font-size:1.3rem}
+  .central{justify-self:center;width:66px;height:66px;margin-top:-34px;border-radius:50%;background:var(--violeta);color:#fff;font-size:1.5rem;position:relative}
+  .central b{position:absolute;top:-2px;right:-2px;background:var(--precio);border-radius:999px;min-width:22px;font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Ajustes: el precio no se parte y el botón de cerrar queda siempre a la vista */
+.precio{white-space:nowrap;margin-right:auto}
+.pie{flex-wrap:wrap}
+dialog .cabeza{position:sticky;top:-20px;z-index:2;background:var(--fondo-2)}
+.panel .item .boton{width:100%}

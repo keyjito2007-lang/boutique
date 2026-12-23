@@ -1,0 +1,126 @@
+[
+  {
+    "id": "demo-1",
+    "nombre": "Vestido largo halter",
+    "descripcion": "Vestido largo con cuello halter y abertura lateral.",
+    "precio": 90,
+    "categoria": "Vestidos",
+    "genero": "Mujer",
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [
+      "azul marino",
+      "vino",
+      "blanco",
+      "crema"
+    ],
+    "imagen_url": "img/vestido-halter-azul.jpg",
+    "imagenes_extra": [
+      "img/vestido-halter-vino.jpg",
+      "img/vestido-halter-blanco.jpg",
+      "img/vestido-halter-crema.jpg"
+    ],
+    "disponible": true,
+    "destacado": true,
+    "nota_editar": "EDITAR: confirmar precio y tallas"
+  },
+  {
+    "id": "demo-2",
+    "nombre": "Conjunto lunares + palazzo",
+    "descripcion": "Top de lunares con pantalón palazzo.",
+    "precio": 100,
+    "categoria": "Conjuntos",
+    "genero": "Mujer",
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [
+      "rojo/blanco",
+      "blanco/rojo"
+    ],
+    "imagen_url": "img/conjunto-lunares-blanco.jpg",
+    "imagenes_extra": [
+      "img/conjunto-lunares-rojo.jpg"
+    ],
+    "disponible": true,
+    "destacado": true,
+    "nota_editar": "EDITAR: confirmar precio y tallas"
+  },
+  {
+    "id": "demo-3",
+    "nombre": "Polo con franjas",
+    "descripcion": "Polo de manga corta con franjas al frente.",
+    "precio": 70,
+    "categoria": "Polos",
+    "genero": "Hombre",
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [
+      "celeste",
+      "gris"
+    ],
+    "imagen_url": "img/polo-celeste.jpg",
+    "imagenes_extra": [
+      "img/polo-gris.jpg"
+    ],
+    "disponible": true,
+    "destacado": false,
+    "nota_editar": "EDITAR: confirmar precio y tallas"
+  },
+  {
+    "id": "demo-4",
+    "nombre": "Sandalias azul y rojo",
+    "descripcion": "Sandalias de tira en azul marino y rojo.",
+    "precio": 60,
+    "categoria": "Sandalias",
+    "genero": "Unisex",
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [
+      "azul/rojo"
+    ],
+    "imagen_url": "img/sandalia-azul-rojo.jpg",
+    "imagenes_extra": [],
+    "disponible": true,
+    "destacado": false,
+    "nota_editar": "EDITAR: confirmar precio y tallas"
+  },
+  {
+    "id": "demo-5",
+    "nombre": "Sandalias coral y celeste",
+    "descripcion": "Sandalias de tira. Elige coral o celeste.",
+    "precio": 50,
+    "categoria": "Sandalias",
+    "genero": "Unisex",
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [
+      "coral",
+      "celeste"
+    ],
+    "imagen_url": "img/sandalias-coral-celeste.jpg",
+    "imagenes_extra": [],
+    "disponible": true,
+    "destacado": false,
+    "nota_editar": "EDITAR: confirmar precio y tallas"
+  }
+]

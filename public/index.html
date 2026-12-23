@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boutique L&R Importaciones — Catálogo de Moda</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cintillo">ROPA IMPORTADA ✦ PEDIDOS POR WHATSAPP ✦ IQUITOS, PERÚ</div>
+
+<header class="barra clay" id="inicio">
+  <a class="marca" href="#inicio"><span class="logo-hueco"></span><span>Boutique L&amp;R</span></a>
+  <button type="button" class="boton suave solo-escritorio" data-abrir="panel">SOY LA DUEÑA</button>
+  <button type="button" class="boton solo-escritorio" data-abrir="carrito">🛍️ Carrito <b class="contador">0</b></button>
+</header>
+
+<main>
+  <section class="portada">
+    <span class="logo-hueco grande"></span>
+    <h1>Moda importada para cada ocasión</h1>
+    <div class="botones">
+      <a class="boton blanco" href="#catalogo">VER CATÁLOGO</a>
+      <a class="boton blanco" href="#asistente">AYÚDAME A ELEGIR ✦</a>
+    </div>
+  </section>
+
+  <section class="categorias" aria-label="Categorías">
+    <button type="button" class="cat rosa" data-cat="Vestidos"><span>👗</span>VESTIDOS</button>
+    <button type="button" class="cat lila" data-cat="Conjuntos"><span>✨</span>CONJUNTOS</button>
+    <button type="button" class="cat aqua" data-cat="Polos"><span>👕</span>POLOS</button>
+    <button type="button" class="cat menta" data-cat="Sandalias"><span>🩴</span>SANDALIAS</button>
+  </section>
+
+  <!-- EDITAR: precios de ejemplo en productos.json y database.sql; texto de pago y WhatsApp en app.js -->
+  <section id="catalogo">
+    <h2>Catálogo</h2>
+    <input id="buscar" type="search" class="campo" placeholder="Buscar por nombre…" aria-label="Buscar por nombre" maxlength="60">
+    <div id="chips-cat" class="chips" role="group" aria-label="Categoría"></div>
+    <div id="chips-genero" class="chips" role="group" aria-label="Género"></div>
+    <p id="estado" role="status">Cargando…</p>
+    <div id="rejilla" class="rejilla"></div>
+  </section>
+
+  <section id="asistente" class="clay tarjeta-ia">
+    <h2>✦ ASISTENTE L&amp;R</h2>
+    <form id="form-ia">
+      <textarea id="consulta" class="campo" rows="2" maxlength="300" required aria-label="¿Qué estás buscando?" placeholder="Ej: busco un vestido para una cena navideña"></textarea>
+      <div class="chips" id="rapidos">
+        <button type="button" class="chip">FIESTA</button><button type="button" class="chip">PLAYA</button>
+        <button type="button" class="chip">REGALO PARA ÉL</button><button type="button" class="chip">OUTFIT COMPLETO</button>
+      </div>
+      <button class="boton">Recomiéndame ✦</button>
+    </form>
+    <p id="respuesta" role="status"></p>
+    <div id="recomendados" class="rejilla"></div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Boutique L&amp;R Importaciones</b> — Moda importada. Hecho con cariño en Iquitos.</p>
+  <p class="mini">CATÁLOGO: SUPABASE POSTGRESQL // IA: GOOGLE GEMINI // WEB: VERCEL</p>
+</footer>
+
+<nav class="nav-movil clay" aria-label="Navegación">
+  <a href="#inicio"><span>🏠</span>INICIO</a>
+  <a href="#catalogo"><span>👚</span>CATÁLOGO</a>
+  <button type="button" class="central" data-abrir="carrito" aria-label="Carrito">🛍️<b class="contador">0</b></button>
+  <a href="#asistente"><span>✦</span>ASISTENTE</a>
+  <button type="button" data-abrir="panel"><span>👤</span>SOY LA DUEÑA</button>
+</nav>
+
+<dialog id="detalle"></dialog>
+
+<dialog id="carrito" class="lateral">
+  <div class="cabeza"><h2>Tu carrito</h2><button type="button" class="boton suave" data-cerrar>✕</button></div>
+  <div id="items"></div>
+  <p class="total">Total <strong id="total">S/ 0.00</strong></p>
+  <form id="pedido">
+    <label>Tu nombre <input class="campo" name="nombre" maxlength="60" required></label>
+    <label>Nota (opcional) <textarea class="campo" name="nota" maxlength="200" rows="2"></textarea></label>
+    <p id="texto-pago" class="aviso"></p>
+    <button class="boton">PEDIR POR WHATSAPP</button>
+  </form>
+</dialog>
+
+<dialog id="panel" class="panel"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
